@@ -1,0 +1,22 @@
+{
+  "name": "ssg",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.jsx --outDir dist-server",
+    "generate": "NODE_EXTRA_CA_CERTS=$HOME/.local/share/certs/yelo-corporate-root-ca.pem node generate.js",
+    "build": "npm run build:client && npm run build:server && npm run generate",
+    "preview": "vite preview --port 5175"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "web-vitals": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.12"
+  }
+}

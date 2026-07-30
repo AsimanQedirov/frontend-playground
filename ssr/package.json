@@ -1,0 +1,23 @@
+{
+  "name": "ssr",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_EXTRA_CA_CERTS=$HOME/.local/share/certs/yelo-corporate-root-ca.pem node server.js",
+    "build": "vite build --outDir dist/client && vite build --outDir dist/server --ssr src/entry-server.jsx",
+    "start": "NODE_ENV=production NODE_EXTRA_CA_CERTS=$HOME/.local/share/certs/yelo-corporate-root-ca.pem node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "sirv": "^3.0.1",
+    "web-vitals": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.12"
+  }
+}

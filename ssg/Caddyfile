@@ -1,0 +1,20 @@
+:8787 {
+	root * ./dist
+	encode zstd gzip
+	file_server
+
+	header X-Served-By "fake-cdn-edge"
+
+	# Hashed assets (e.g. index-C6m0_AXf.js) never change content for a given
+	# filename — safe to cache "forever", like a real CDN would.
+	@immutable {
+		path /assets/*
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# index.html can change on every build — never serve a stale copy.
+	@html {
+		path / *.html
+	}
+	header @html Cache-Control "public, max-age=0, must-revalidate"
+}

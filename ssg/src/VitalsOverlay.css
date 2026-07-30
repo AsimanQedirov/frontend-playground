@@ -1,0 +1,57 @@
+.vitals-overlay {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  width: 200px;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(20, 20, 24, 0.9);
+  color: #eee;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+}
+
+.vitals-overlay h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #aaa;
+}
+
+.vitals-overlay ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.vitals-overlay li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vitals-overlay .value {
+  font-weight: 600;
+}
+
+.vitals-overlay .pending .value {
+  color: #888;
+}
+
+.vitals-overlay .good .value {
+  color: #3ecf6e;
+}
+
+.vitals-overlay .needs-improvement .value {
+  color: #f5a623;
+}
+
+.vitals-overlay .poor .value {
+  color: #ff5c5c;
+}

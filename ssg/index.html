@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSG Example</title>
+  </head>
+  <body>
+    <!-- Populated once, at build time, by generate.js — not per request. -->
+    <div id="root"><!--app-html--></div>
+    <div id="vitals-overlay-root"></div>
+    <script>window.__INITIAL_DATA__ = /*--initial-data--*/null</script>
+    <script type="module" src="/src/entry-client.jsx"></script>
+  </body>
+</html>
