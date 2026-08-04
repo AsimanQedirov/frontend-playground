@@ -29,9 +29,36 @@ class StripeAdapter extends PaymentProcessor {
 
   pay(amountInCents) {
     const amount = amountInCents * 100;
-    this.pay(amount);
+    this.stripeAPI.makePayment(amount);
   }
 }
 
 const stripe = new StripeAPI();
 const processor = new StripeAdapter(stripe);
+
+
+class PayPalApi{
+  sendPayment(amount, currency) {
+    console.log(`PayPal: ${amount} ${currency} göndərildi`);
+  }
+}
+
+class PayPalAdapter extends PaymentProcessor {
+  constructor(paypal){
+    super();
+    this.paypal = paypal;
+  }
+  pay(amountInDollars) {
+    this.paypal.sendPayment(amountInDollars, "USD");
+  }
+}
+
+function checkout(paymentProcessor , amount){
+  paymentProcessor.pay(amount);
+}
+
+const paypal = new PayPalApi();
+const paypalAdapter = new PayPalAdapter(paypal);
+
+checkout(processor, 50); // Stripe: 5000 sent from credit card
+checkout(paypalAdapter, 75); // PayPal: 75 USD sent
