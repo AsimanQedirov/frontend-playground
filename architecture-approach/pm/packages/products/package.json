@@ -1,0 +1,9 @@
+{
+  "name": "@architecture-approach/products",
+  "version": "1.0.0",
+  "main": "products.js",
+  "type": "module",
+  "dependencies": {
+    "@architecture-approach/money": "workspace:*"
+  }
+}
